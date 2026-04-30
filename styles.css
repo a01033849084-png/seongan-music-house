@@ -1,10 +1,282 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './styles.css';
+:root {
+  color-scheme: dark;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+}
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #f5f5f5;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(183, 0, 64, 0.3) 0%, transparent 44%),
+    radial-gradient(circle at 90% 15%, rgba(91, 0, 99, 0.23) 0%, transparent 38%),
+    linear-gradient(180deg, #08080b 0%, #020203 100%);
+}
+
+.agency-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3.2rem 1.2rem 5rem;
+}
+
+.hero {
+  padding: 1.2rem 0 2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: #ffa1be;
+}
+
+.hero h1 {
+  margin: 0.6rem 0 1rem;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 760px;
+  line-height: 1.65;
+  opacity: 0.95;
+}
+
+.hero-cta {
+  margin-top: 1.4rem;
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.62rem 1rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #e03673 0%, #a634ff 100%);
+  color: #fff;
+}
+
+.btn.ghost {
+  border-color: #6d6d7a;
+  color: #ececf6;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.section-copy {
+  margin: 0.6rem 0 1rem;
+  color: #d7d7df;
+}
+
+.grid,
+.members-grid,
+.services-grid {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.members-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.services-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.card,
+.service,
+.roadmap li,
+.member-card {
+  border: 1px solid #373745;
+  border-radius: 14px;
+  background: rgba(18, 18, 23, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.card,
+.service,
+.member-card {
+  padding: 0.95rem;
+}
+
+.tagline {
+  color: #ff9db7;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.card h3,
+.service h3,
+.roadmap h3,
+.member-card h3 {
+  margin: 0.45rem 0;
+}
+
+.tone {
+  color: #b1b5ff;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.producer {
+  margin: 0.8rem 0 0;
+  font-size: 0.88rem;
+  color: #d8d8e0;
+}
+
+.service p,
+.member-card p,
+.card p {
+  margin-bottom: 0;
+  color: #d7d7df;
+}
+
+.activation-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.activation-list li {
+  color: #ececf6;
+  line-height: 1.5;
+}
+
+.roadmap {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.roadmap li {
+  padding: 0.95rem;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0.75rem;
+}
+
+.step {
+  margin: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #252535;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.roadmap p {
+  margin: 0;
+  color: #d7d7df;
+}
+
+.contact {
+  margin-top: 2.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #32323b;
+}
+
+.contact h2 {
+  margin: 0 0 0.6rem;
+}
+
+.contact p {
+  margin: 0.35rem 0;
+}
+
+
+.sprint-table {
+  margin-top: 0.9rem;
+  border: 1px solid #373745;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sprint-head,
+.sprint-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1.4fr;
+  gap: 0.8rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.sprint-head {
+  background: rgba(54, 31, 67, 0.45);
+}
+
+.sprint-row {
+  border-top: 1px solid #2f2f3b;
+}
+
+.sprint-row span {
+  color: #e6e6ef;
+}
+
+@media (max-width: 720px) {
+  .sprint-head,
+  .sprint-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.motto {
+  margin: 0.65rem 0 0;
+  color: #d9c9ff;
+  font-style: italic;
+}
+
+.poster-section {
+  margin-top: 1.2rem;
+}
+
+.poster-image {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #3a2f4d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.epithet {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #bdbddb;
+}
+
+.note {
+  margin-top: 0.9rem;
+  color: #a8a8b7;
+  font-size: 0.9rem;
+}
