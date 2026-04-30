@@ -1,6 +1,6 @@
-# 성안의 음악 저택
+# 몽환 창작 아틀리에 블로그
 
-Crow Halo를 중심으로 한 전시형 음악 사이트입니다.
+AI 그림, AI 음악, AI 소설을 전시하고 기록하는 개인 블로그 템플릿입니다.
 
 ## 실행
 ```bash
@@ -8,6 +8,7 @@ npm install
 npm run dev
 ```
 
-## 넣을 파일
-- public/music/Crow Halo.wav
-- public/images/crow-halo.jpg
+## 특징
+- 몽환적/신비로운 비주얼
+- 카테고리별 창작 소개 패널
+- AI 협업 창작 고지 섹션 포함

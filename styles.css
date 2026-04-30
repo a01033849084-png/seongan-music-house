@@ -1,10 +1,66 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './styles.css';
+:root {
+  color-scheme: dark;
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+}
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #f4f2ff;
+  background: #06050b;
+}
+
+.site-bg {
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 12%, rgba(143, 114, 255, 0.25), transparent 28%),
+    radial-gradient(circle at 84% 20%, rgba(67, 181, 255, 0.2), transparent 24%),
+    linear-gradient(180deg, #05040a 0%, #0c0a18 55%, #0c1022 100%);
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.06), transparent 30%);
+}
+
+.container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 60px; position: relative; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin: 10px 0 16px; }
+.hero p { color: #c8c6db; line-height: 1.7; }
+.eyebrow { letter-spacing: 0.26em; font-size: 0.75rem; color: #9fa3cb; }
+
+.grid { margin-top: 26px; display: grid; gap: 16px; grid-template-columns: 1fr 1.2fr; }
+.panel {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 20px;
+  background: rgba(10, 10, 20, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.post-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.post-btn.active { border-color: #9f91ff; background: rgba(159, 145, 255, 0.12); }
+.post-btn span { display: block; font-size: 0.8rem; color: #b4b8dd; }
+.post-btn strong { display: block; margin: 6px 0 4px; }
+.post-btn small { color: #9ca0c9; }
+
+.badge { display: inline-block; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 4px 10px; font-size: .75rem; color: #d8ddff; }
+.spotlight h2 { margin: 12px 0; }
+.spotlight p { line-height: 1.8; color: #d2d0e4; }
+.meta { margin-top: 16px; color: #9da4d6; }
+.footer-note { margin-top: 16px; }
+.footer-note p { color: #c6c5d8; line-height: 1.7; margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
