@@ -1,0 +1,10 @@
+:root { font-family: "Press Start 2P", "DungGeunMo", monospace; color: #fff; background: #090a1d; }
+* { box-sizing: border-box; }
+body { margin: 0; display: grid; place-items: center; min-height: 100vh; background: radial-gradient(circle at 20% 20%, #1e2761 0%, #090a1d 55%); }
+.game-wrap { text-align: center; }
+.hud { margin: 10px 0 14px; }
+.stage { position: relative; overflow: hidden; border: 4px solid #8fd3ff; border-radius: 12px; background: linear-gradient(#132347, #223b73 55%, #334f8e); box-shadow: 0 0 30px #6dd0ff6b; }
+.platform { position: absolute; height: 10px; background: #9be5ff; border: 2px solid #dff8ff; border-radius: 8px; }
+.player, .enemy, .bubble { position: absolute; font-size: 24px; user-select: none; }
+.enemy.trapped { filter: hue-rotate(180deg) saturate(1.5); }
+.game-over { color: #ffd6d6; font-weight: bold; margin-top: 14px; }
