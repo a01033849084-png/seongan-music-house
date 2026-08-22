@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import "./styles.css";
 
@@ -42,7 +42,7 @@ function onPlatform(x: number, y: number) {
 
 function App() {
   const [tick, setTick] = useState(0);
-  const [keys, setKeys] = useState<Record<string, boolean>>({});
+  const keys = useRef<Record<string, boolean>>({});
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [player, setPlayer] = useState({ x: 120, y: FLOOR_Y, vy: 0, facing: 1 as Dir });
@@ -54,8 +54,15 @@ function App() {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
 
   useEffect(() => {
-    const down = (e: KeyboardEvent) => setKeys((k) => ({ ...k, [e.key.toLowerCase()]: true }));
-    const up = (e: KeyboardEvent) => setKeys((k) => ({ ...k, [e.key.toLowerCase()]: false }));
+    const gameKeys = new Set(["arrowleft", "arrowright", "arrowup", "a", "d", "w", " "]);
+    const updateKey = (e: KeyboardEvent, pressed: boolean) => {
+      const key = e.key.toLowerCase();
+      if (!gameKeys.has(key)) return;
+      e.preventDefault();
+      keys.current[key] = pressed;
+    };
+    const down = (e: KeyboardEvent) => updateKey(e, true);
+    const up = (e: KeyboardEvent) => updateKey(e, false);
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     return () => {
@@ -70,7 +77,9 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (keys[" "]) {
+    const pressed = keys.current;
+
+    if (pressed[" "]) {
       setBubbles((b) => {
         const latest = b[b.length - 1];
         if (latest && Date.now() - latest.bornAt < 160) return b;
@@ -84,18 +93,18 @@ function App() {
       let vy = p.vy + 0.45;
       let facing = p.facing;
 
-      if (keys["arrowleft"] || keys["a"]) {
+      if (pressed["arrowleft"] || pressed["a"]) {
         nx -= 4;
         facing = -1;
       }
-      if (keys["arrowright"] || keys["d"]) {
+      if (pressed["arrowright"] || pressed["d"]) {
         nx += 4;
         facing = 1;
       }
 
       const standY = onPlatform(nx, ny + 1);
       const canJump = standY !== null && ny >= standY - 2;
-      if ((keys["arrowup"] || keys["w"]) && canJump) vy = -10;
+      if ((pressed["arrowup"] || pressed["w"]) && canJump) vy = -10;
 
       ny += vy;
       const floorHit = onPlatform(nx, ny);
@@ -154,7 +163,7 @@ function App() {
       }
       return updated;
     });
-  }, [tick, keys, player.facing, bubbles, player.x, player.y]);
+  }, [tick]);
 
   const hearts = useMemo(() => "❤".repeat(lives), [lives]);
 
